@@ -21,7 +21,7 @@ export default async function Dashboard() {
   if (!user) redirect("/api/auth/login?post_login_redirect_url=/dashboard");
 
   const accessToken = await getAccessToken();
-  const bookmarks = listBookmarks(user.id);
+  const bookmarks = await listBookmarks(user.id);
   const name = user.given_name ?? user.email ?? "there";
   const initial = name.charAt(0).toUpperCase();
 

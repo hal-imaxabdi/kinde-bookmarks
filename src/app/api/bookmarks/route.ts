@@ -30,7 +30,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "invalid_url" }, { status: 400 });
   }
 
-  return NextResponse.json(addBookmark(userId, url, title), { status: 201 });
+  return NextResponse.json(await addBookmark(userId, url, title), { status: 201 });
 }
 
 export async function DELETE(req: Request) {
@@ -40,6 +40,6 @@ export async function DELETE(req: Request) {
   const id = new URL(req.url).searchParams.get("id");
   if (!id) return NextResponse.json({ error: "missing_id" }, { status: 400 });
 
-  removeBookmark(userId, id);
+  await removeBookmark(userId, id);
   return new NextResponse(null, { status: 204 });
 }
