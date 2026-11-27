@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+/* Design tokens: clean white surfaces, near-black type, soft grey cards,
+   and a deep purple accent band. */
+@theme {
+  --color-ink: #0f0f0f;
+  --color-muted: #5c5c66;
+  --color-line: #e4e4e7;
+  --color-soft: #f4f4f5;
+  --color-accent: #2a1060;
+  --radius-card: 1rem;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: #fff;
+}
+
+/* Reusable pieces so pages stay readable. */
+@utility btn-primary {
+  @apply inline-flex items-center justify-center rounded-[10px] px-5 py-3 font-medium transition-colors disabled:opacity-50 bg-ink text-white hover:bg-black/80;
+}
+@utility btn-secondary {
+  @apply inline-flex items-center justify-center rounded-[10px] px-5 py-3 font-medium transition-colors bg-soft text-ink hover:bg-line;
+}
+@utility card {
+  @apply rounded-[var(--radius-card)] bg-soft p-6;
+}
+@utility input {
+  @apply w-full rounded-[10px] border border-line bg-white px-4 py-3 outline-none focus:border-ink focus:ring-1 focus:ring-ink;
+}
