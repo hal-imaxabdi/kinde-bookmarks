@@ -1,23 +1,29 @@
 # Linkshelf
 
-Linkshelf is a small bookmarks app built with Next.js 16 and Kinde. You sign in, save links, and only you can see them. The bookmarks are kept simple on purpose. The point of the project is the authentication around them.
+Linkshelf is a small bookmarks application built with Next.js 16 and Kinde. Users sign in, save links, and see only their own. The bookmarks feature is intentionally simple. The focus of the project is the authentication around it.
+
+**Live demo:** https://linkshelf-alpha.vercel.app
+
+## Why I built this
+
+Most authentication demos stop once the user is signed in. I wanted to look at what happens after that: when a token expires, when a session ends in the middle of a task, or when a request arrives without valid credentials. These moments are easy to overlook, but they shape how reliable an application feels. Linkshelf is a small, focused way to work through them using Kinde.
 
 ## What it does
 
-Sign-up and sign-in go through Kinde's hosted login page, so the app never handles passwords. Kinde runs the OIDC flow and the SDK stores the resulting tokens in HTTP-only cookies.
+Sign-up and sign-in go through Kinde's hosted login page, so the application never handles passwords. Kinde runs the OIDC flow, and the SDK stores the resulting tokens in HTTP-only cookies.
 
-The dashboard is protected. If you open it while signed out, you're sent to sign in and then brought back to the page you asked for. The user is read on the server, so the dashboard arrives already showing your name and your links, with no loading state or flash of signed-out content.
+The dashboard is protected. A user who opens it while signed out is sent to sign in and then returned to the page they originally requested. User details are read on the server, so the dashboard arrives already showing the user's name and links, without a loading state or a flash of signed-out content.
 
-The project focuses most on what happens when a session ends. Access tokens are short-lived, and the app refreshes them in the background, so normally you never notice. If the whole session has ended, saving a link can't just redirect you to the login page, because the request comes from a button click rather than a page load. In that case the API returns a 401, the app tells you your session has expired, keeps what you typed, and puts it back in the form once you've signed in again.
+The project pays particular attention to what happens when a session ends. Access tokens are short-lived, and the application refreshes them in the background, so in normal use this is invisible. When the whole session has ended, however, saving a link cannot simply redirect to the login page, because the request comes from a button click rather than a page load. In that case the API returns a 401, the application explains that the session has expired, preserves what the user typed, and restores it to the form once they have signed in again.
 
-## How it's put together
+## How it is put together
 
-`src/proxy.ts` runs before every request. It protects every route except the home page and refreshes tokens when they're close to expiring. `src/app/api/auth/[kindeAuth]/route.ts` provides the login, logout and callback endpoints. The bookmarks API in `src/app/api/bookmarks/route.ts` checks the session again itself rather than relying only on the proxy. On the client, `src/lib/api.ts` is the one place that calls the API, and it turns a 401 into a session-expired state the form can react to.
+`src/proxy.ts` runs before every request. It protects every route except the home page and refreshes tokens when they are close to expiring. `src/app/api/auth/[kindeAuth]/route.ts` provides the login, logout and callback endpoints. The bookmarks API in `src/app/api/bookmarks/route.ts` verifies the session itself rather than relying on the proxy alone. On the client, `src/lib/api.ts` is the single place that calls the API, and it turns a 401 response into a session-expired state that the form can respond to.
 
-To see the expired-session behaviour yourself, type a link, delete the `access_token`, `id_token` and `refresh_token` cookies in your browser's DevTools, then press Save.
+To see the expired-session behaviour, type a link, delete the `access_token`, `id_token` and `refresh_token` cookies in your browser's DevTools, then press Save.
 
 ## Notes
 
-Bookmarks are stored in memory to keep the code focused on auth, so they reset whenever the server restarts.
+Bookmarks are stored in memory to keep the code focused on authentication, so they reset whenever the server restarts.
 
-To run it locally, copy `.env.local.example` to `.env.local`, fill in the details from a Kinde back-end web application, then run `npm install` and `npm run dev`.
+To run the project locally, copy `.env.local.example` to `.env.local`, add the details from a Kinde back-end web application, then run `npm install` and `npm run dev`.
