@@ -33,8 +33,7 @@ export default async function Dashboard() {
         </Link>
         <div className="flex items-center gap-3">
           <div className="hidden text-right text-sm sm:block">
-            <p className="font-medium">{name}</p>
-            <p className="text-muted">{user.email}</p>
+              <p className="hidden text-sm font-medium sm:block">{name}</p>
           </div>
           <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent font-medium text-white">
             {initial}

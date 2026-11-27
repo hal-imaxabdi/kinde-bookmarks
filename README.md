@@ -4,6 +4,8 @@ Linkshelf is a small bookmarks application built with Next.js 16 and Kinde. User
 
 **Live demo:** https://linkshelf-alpha.vercel.app
 
+![Linkshelf demo: saving a link, the session expiring, and the unsaved link being restored after signing in again](docs/demo.gif)
+
 ## Why I built this
 
 Most authentication demos stop once the user is signed in. I wanted to look at what happens after that: when a token expires, when a session ends in the middle of a task, or when a request arrives without valid credentials. These moments are easy to overlook, but they shape how reliable an application feels. Linkshelf is a small, focused way to work through them using Kinde.
@@ -24,6 +26,6 @@ To see the expired-session behaviour, type a link, delete the `access_token`, `i
 
 ## Notes
 
-Bookmarks are stored in memory to keep the code focused on authentication, so they reset whenever the server restarts.
+Bookmarks are stored in Upstash Redis in production. When running locally without Redis credentials, they are kept in memory and reset when the server restarts.
 
 To run the project locally, copy `.env.local.example` to `.env.local`, add the details from a Kinde back-end web application, then run `npm install` and `npm run dev`.
